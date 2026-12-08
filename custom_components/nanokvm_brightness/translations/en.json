@@ -1,0 +1,19 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "NanoKVM Desk backlight"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "level": {
+        "name": "Backlight"
+      },
+      "maximum": {
+        "name": "Maximum backlight level"
+      }
+    }
+  }
+}

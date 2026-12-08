@@ -1,0 +1,15 @@
+{
+  "domain": "nanokvm_brightness",
+  "name": "NanoKVM Desk Brightness",
+  "codeowners": [
+    "@VadimKryuchkov"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/VadimKryuchkov/ha-nanokvm-brightness",
+  "issue_tracker": "https://github.com/VadimKryuchkov/ha-nanokvm-brightness/issues",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "quality_scale": "bronze",
+  "requirements": [],
+  "version": "0.1.0"
+}

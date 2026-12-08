@@ -1,0 +1,55 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Подсветка NanoKVM Desk",
+        "description": "Адрес HTTP-моста (`device/nanokvm-brightness.py`) на KVM и его токен: `cat /etc/nanokvm-brightness.token`.",
+        "data": {
+          "host": "Хост или IP-адрес",
+          "port": "Порт",
+          "token": "Токен API"
+        },
+        "data_description": {
+          "host": "IP устройства NanoKVM Pro, например 192.168.1.50",
+          "port": "Порт моста, 8099, если вы его не меняли",
+          "token": "Содержимое /etc/nanokvm-brightness.token на устройстве"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Мост недоступен. Проверьте, что nanokvm-brightness.service запущен и порт открыт.",
+      "invalid_auth": "Мост отклонил токен.",
+      "forbidden_network": "Адрес Home Assistant не входит в список ALLOW на мосту.",
+      "bad_response": "Ответ моста не похож на /brightness. Это точно тот порт?",
+      "unknown": "Неожиданная ошибка, смотрите журнал Home Assistant."
+    },
+    "abort": {
+      "already_configured": "Этот мост уже настроен."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Опрос и отображение",
+        "data": {
+          "scan_interval": "Интервал опроса",
+          "gamma": "Как ползунок NanoKVM (гамма 3)"
+        },
+        "data_description": {
+          "scan_interval": "Как часто читать уровень подсветки, в секундах.",
+          "gamma": "С гаммой ползунок Home Assistant совпадает с интерфейсом устройства: 50 % в HA = raw 13 = 50 % в приложении. Без неё соответствие линейное."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "level": {
+        "name": "Подсветка"
+      },
+      "maximum": {
+        "name": "Максимальный уровень подсветки"
+      }
+    }
+  }
+}

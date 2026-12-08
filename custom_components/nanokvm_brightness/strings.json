@@ -1,0 +1,55 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "NanoKVM Desk backlight",
+        "description": "Address of the HTTP bridge (`device/nanokvm-brightness.py`) running on the KVM, and its token: `cat /etc/nanokvm-brightness.token`.",
+        "data": {
+          "host": "Host or IP address",
+          "port": "Port",
+          "token": "API token"
+        },
+        "data_description": {
+          "host": "IP of the NanoKVM Pro device, e.g. 192.168.1.50",
+          "port": "Bridge port, 8099 unless you changed it",
+          "token": "Contents of /etc/nanokvm-brightness.token on the device"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach the bridge. Is nanokvm-brightness.service running and the port open?",
+      "invalid_auth": "The bridge rejected the token.",
+      "forbidden_network": "This Home Assistant address is outside the bridge's ALLOW list.",
+      "bad_response": "The answer from the bridge did not look like /brightness. Is this really the bridge port?",
+      "unknown": "Unexpected error, check the Home Assistant log."
+    },
+    "abort": {
+      "already_configured": "This bridge is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Polling and mapping",
+        "data": {
+          "scan_interval": "Poll interval",
+          "gamma": "Match the NanoKVM slider (gamma 3)"
+        },
+        "data_description": {
+          "scan_interval": "How often the backlight level is read, in seconds.",
+          "gamma": "With gamma the Home Assistant slider agrees with the device UI: HA 50 % = raw 13 = app 50 %. Without it the mapping is linear."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "level": {
+        "name": "Backlight"
+      },
+      "maximum": {
+        "name": "Maximum backlight level"
+      }
+    }
+  }
+}
